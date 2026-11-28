@@ -1,0 +1,63 @@
+/* Keep every modal and full-screen flow inside the prototype phone. */
+.overlay,
+.add-person-screen{
+  left:50%;
+  right:auto;
+  width:min(100%,430px);
+  height:100svh;
+  min-height:0;
+  max-height:100svh;
+  transform:translateX(-50%);
+  overflow:hidden;
+}
+
+.overlay .sheet{
+  max-height:calc(100% - 16px);
+  overscroll-behavior:contain;
+  scrollbar-width:none;
+}
+.overlay .sheet::-webkit-scrollbar,
+.add-person-stage::-webkit-scrollbar{display:none}
+
+.add-person-stage{
+  width:100%;
+  height:100%;
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:calc(70px + env(safe-area-inset-top)) 19px calc(34px + env(safe-area-inset-bottom));
+  justify-content:flex-start;
+  scrollbar-width:none;
+}
+.add-person-stage .person-flow-panel{
+  width:100%;
+  margin:auto 0;
+}
+.add-person-stage.is-transitioning{
+  justify-content:center;
+  overflow:hidden;
+}
+
+.schedule-overlay .sheet{max-height:calc(100% - 32px)}
+
+@media(max-height:700px){
+  .add-person-stage{padding-top:58px;padding-bottom:24px}
+  .person-flow-panel .sheet-head h2{font-size:34px}
+  .person-flow-panel .stepper{margin:14px 0 18px}
+  .person-flow-panel .choice{min-height:60px;padding:12px}
+  .recap-choice{min-height:112px;padding:14px 12px}
+}
+
+@media(min-width:600px){
+  .overlay,
+  .add-person-screen{
+    top:24px;
+    bottom:auto;
+    height:min(900px,calc(100vh - 48px));
+    max-height:calc(100vh - 48px);
+    border-radius:32px;
+  }
+  .overlay{align-items:center}
+  .overlay .sheet{max-height:calc(100% - 32px)}
+}

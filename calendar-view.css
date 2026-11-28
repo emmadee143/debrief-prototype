@@ -1,0 +1,26 @@
+.month-calendar { margin:4px 0 24px; padding:15px 13px 13px; border-radius:20px; background:rgba(255,255,255,.30); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+.calendar-month-head { display:grid; grid-template-columns:34px 1fr 34px; align-items:center; margin-bottom:12px; }
+.calendar-month-head button { width:34px; height:34px; border:0; border-radius:50%; background:rgba(255,255,255,.35); color:var(--cherry); font:300 25px/1 serif; }
+.calendar-month-head h2 { margin:0; text-align:center; font:400 21px/1.1 "Playfair Display",Georgia,serif; }
+.calendar-month-head h2 span { color:var(--muted); font:500 11px/1 "DM Sans",sans-serif; letter-spacing:.08em; }
+.weekdays,.calendar-grid { display:grid; grid-template-columns:repeat(7,1fr); }
+.weekdays { margin-bottom:5px; }
+.weekdays span { color:var(--muted); font-size:9px; font-weight:700; letter-spacing:.1em; text-align:center; }
+.calendar-grid { row-gap:3px; }
+.calendar-day { position:relative; width:100%; aspect-ratio:1; display:grid; place-items:center; padding:0; border:0; background:transparent; color:#56373d; font-size:12px; }
+.calendar-day:disabled { cursor:default; opacity:.68; }
+.calendar-day span { position:relative; z-index:1; }
+.calendar-day.has-date { color:var(--cherry); font-weight:750; }
+.calendar-day.has-date::before { content:""; position:absolute; left:50%; top:50%; width:35px; height:32px; transform:translate(-50%,-50%); background:rgba(176,24,59,.15); -webkit-mask:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.53L12 21.35z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.53L12 21.35z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.calendar-day.has-date span { position:absolute; left:50%; top:50%; width:35px; height:32px; display:grid; place-items:center; transform:translate(-50%,-50%); }
+.calendar-day.has-date.selected { color:white; }
+.calendar-day.has-date.selected::before { background:var(--cherry); }
+.calendar-agenda .month-label { margin:0 2px 9px; }
+.calendar-event { width:100%; min-height:72px; display:grid; grid-template-columns:1fr 38px auto; align-items:center; gap:10px; padding:13px 15px; border:0; border-bottom:1px solid rgba(106,47,59,.14); background:transparent; color:var(--ink); text-align:left; }
+.calendar-event:last-child { border-bottom:0; }
+.event-copy strong,.event-copy span { display:block; }
+.event-copy strong { font-size:16px; }
+.event-copy span { margin-top:5px; color:var(--muted); font-size:13px; }
+.event-heart { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:rgba(176,24,59,.08); color:var(--cherry); font-size:20px; }
+.event-date { color:var(--muted); font-size:14px; white-space:nowrap; }
+.calendar-empty { padding:22px 15px; color:var(--muted); font-size:13px; text-align:center; }

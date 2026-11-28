@@ -1,0 +1,41 @@
+/* Alternate home composition: glass panels run beyond opposite screen edges. */
+.edge-layout #homeView{overflow:visible}
+.edge-layout #homeView .content-section:first-of-type{margin-left:-18px;margin-right:34px}
+.edge-layout #homeView .content-section:first-of-type .section-title{padding-left:18px}
+.edge-layout #homeView .content-section:first-of-type .date-card{border-left:0;border-radius:0 22px 22px 0;padding-left:36px}
+.edge-layout #homeView .content-section:nth-of-type(2){margin-left:34px;margin-right:-18px}
+.edge-layout #homeView .content-section:nth-of-type(2) .section-title{padding-right:18px}
+.edge-layout #homeView .content-section:nth-of-type(2) .list-card{
+  overflow:visible;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.edge-layout #homeView .content-section:nth-of-type(2) .row{
+  margin-bottom:9px;
+  padding:14px 34px 14px 16px;
+  background:rgba(255,255,255,.24);
+  border:1px solid rgba(255,255,255,.7);
+  border-right:0;
+  border-radius:20px 0 0 20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px rgba(86,25,39,.08);
+  backdrop-filter:blur(13px) saturate(118%);
+  -webkit-backdrop-filter:blur(13px) saturate(118%);
+}
+.edge-layout #homeView .content-section:nth-of-type(2) .row:last-child{
+  margin-bottom:0;
+  border-bottom:1px solid rgba(255,255,255,.7);
+}
+.edge-layout #homeView .content-section:nth-of-type(3){margin-left:8px;margin-right:8px}
+.edge-layout #homeView .content-section:nth-of-type(3) .list-card{border-radius:20px}
+.edge-layout #homeView .section-title button{padding-left:0;padding-right:0}
+.edge-layout.app-shell{padding-bottom:0}
+.edge-layout .bottom-nav{left:-18px;right:auto;bottom:0;width:calc(100% + 36px);height:54px;padding:5px 10px calc(4px + env(safe-area-inset-bottom))}
+.edge-layout .bottom-nav button{font-size:9px;gap:2px}
+.edge-layout .bottom-nav button span{font-size:17px}
+.edge-layout .bottom-nav .add-button{position:relative;display:block;width:34px;height:34px;padding:0;align-self:center;justify-self:center;transform:translateY(-1px)}
+.edge-layout .bottom-nav .add-button span{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;font-size:21px;line-height:1;transform:none}
+@media(min-width:600px){.edge-layout #homeView .content-section:first-of-type{margin-left:-18px}.edge-layout #homeView .content-section:nth-of-type(2){margin-right:-18px}}

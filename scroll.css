@@ -1,0 +1,43 @@
+/* The phone frame and aura stay put; only the active screen content scrolls. */
+body{
+  height:100vh;
+  height:100svh;
+  min-height:0;
+  overflow:hidden;
+}
+
+.app-shell{
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  height:100svh;
+  min-height:0;
+  overflow:hidden;
+}
+
+.topbar{flex:0 0 74px}
+
+.view.active{
+  display:block;
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding-bottom:24px;
+  scrollbar-width:none;
+}
+
+.view.active::-webkit-scrollbar{display:none}
+
+.edge-layout #homeView.view.active{
+  overflow-x:hidden;
+  overflow-y:auto;
+  padding-bottom:68px;
+}
+
+@media(min-width:600px){
+  .app-shell{
+    height:min(900px,calc(100vh - 48px));
+    min-height:0;
+  }
+}

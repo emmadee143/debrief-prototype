@@ -1,0 +1,40 @@
+/* iPhone viewport chrome for browser previews. Installed PWAs use the native iOS status bar. */
+.ios-statusbar{
+  position:absolute;
+  left:0;right:0;top:env(safe-area-inset-top);
+  width:100%;
+  height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7px;
+  color:#291f21;
+  font:600 12px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","DM Sans",sans-serif;
+  z-index:1000;
+  pointer-events:none;
+}
+.ios-time{min-width:48px;text-align:center;letter-spacing:-.15px}
+.dynamic-island{
+  position:absolute;
+  left:50%;top:9px;
+  width:112px;height:34px;
+  transform:translateX(-50%);
+  border-radius:22px;
+  background:#171315;
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.08);
+}
+.ios-system-icons{display:flex;align-items:center;gap:5px;height:16px}
+.ios-system-icons svg{display:block;fill:currentColor}.cellular{width:17px;height:12px}.wifi{width:17px;height:13px}
+.battery{position:relative;width:24px;height:12px;border:1.4px solid currentColor;border-radius:3px;opacity:.96}
+.battery:after{content:"";position:absolute;right:-3.2px;top:3px;width:2px;height:5px;border-radius:0 2px 2px 0;background:currentColor;opacity:.55}
+.battery i{position:absolute;inset:1.5px;width:17px;border-radius:1.5px;background:currentColor}
+.topbar{flex:0 0 64px!important;height:64px!important;min-height:64px;margin-top:52px;align-items:center}
+
+@media(display-mode:standalone){
+  .ios-statusbar{display:none}
+  .topbar{margin-top:0}
+}
+
+@media(min-width:600px){
+  .ios-statusbar{padding-left:16px;padding-right:16px}
+}

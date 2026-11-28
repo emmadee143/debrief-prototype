@@ -1,0 +1,57 @@
+.app-shell{isolation:isolate}
+.app-shell::before,.app-shell::after{content:"";position:absolute;inset:0;z-index:-2;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.app-shell::before{
+  opacity:1;
+  background:
+    radial-gradient(ellipse 115% 54% at -8% -4%,rgba(255,222,203,.9) 0%,rgba(255,238,225,.64) 38%,transparent 72%),
+    radial-gradient(ellipse 96% 50% at 106% 13%,rgba(248,229,232,.94) 0%,rgba(245,210,216,.5) 42%,transparent 76%),
+    radial-gradient(ellipse 94% 46% at 48% 34%,rgba(255,255,255,.96) 0%,rgba(255,252,247,.7) 46%,transparent 82%),
+    radial-gradient(ellipse 108% 54% at -12% 60%,rgba(255,244,229,.94) 0%,rgba(250,226,215,.58) 44%,transparent 78%),
+    radial-gradient(ellipse 100% 58% at 108% 66%,rgba(205,95,116,.46) 0%,rgba(229,151,164,.34) 43%,transparent 76%),
+    radial-gradient(ellipse 104% 48% at 15% 104%,rgba(159,23,49,.34) 0%,rgba(218,134,148,.24) 48%,transparent 80%),
+    linear-gradient(158deg,#fffaf5 0%,#fff 34%,#f8e7e7 68%,#ecc5ca 100%);
+}
+.app-shell::after{opacity:.14;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+.topbar,.view,.bottom-nav{position:relative;z-index:1}
+.home-active .icon-button{background:rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.privacy-switch{position:relative;width:50px;height:28px;padding:0;border:1px solid rgba(159,23,49,.2);border-radius:999px;background:rgba(255,255,255,.34);box-shadow:inset 0 1px 3px rgba(86,25,39,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .22s ease,border-color .22s ease}
+.privacy-switch span{position:absolute;left:5px;top:50%;width:18px;height:17px;color:var(--cherry);font-size:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.53L12 21.35z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.53L12 21.35z'/%3E%3C/svg%3E") center/contain no-repeat;transform:translateY(-50%);transition:transform .22s ease,color .22s ease;filter:drop-shadow(0 1px 1px rgba(86,25,39,.12))}
+.privacy-switch.is-on{background:var(--cherry);border-color:var(--cherry)}
+.privacy-switch.is-on span{color:#fff;transform:translate(22px,-50%)}
+.logo i{width:8px;height:7px;font-size:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.53L12 21.35z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.53L12 21.35z'/%3E%3C/svg%3E") center/contain no-repeat}
+.privacy-switch:focus-visible{outline:2px solid var(--cherry);outline-offset:3px}
+.home-active .avatar{background:rgba(159,23,49,.14);border:1.5px solid rgba(127,16,38,.42);color:var(--cherry2);box-shadow:inset 0 1px 0 rgba(255,255,255,.46);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.home-active #homeView .date-card,.home-active #homeView .date-card.featured{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 8px 22px rgba(86,25,39,.08);backdrop-filter:blur(13px) saturate(118%);-webkit-backdrop-filter:blur(13px) saturate(118%)}
+.home-active #homeView .list-card{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.68);box-shadow:inset 0 1px 0 rgba(255,255,255,.52),0 8px 22px rgba(86,25,39,.07);backdrop-filter:blur(13px) saturate(118%);-webkit-backdrop-filter:blur(13px) saturate(118%)}
+.home-active #homeView .row{border-bottom-color:rgba(115,52,60,.16)}
+.home-active #homeView .sub,.home-active #homeView .row-date,.home-active #homeView .date-time span{color:#6f5758}
+.home-active #homeView .mini-avatar,.home-active #homeView .badge{background:rgba(255,255,255,.36);border:1px solid rgba(255,255,255,.48)}
+.home-active .bottom-nav{background:rgba(255,249,242,.72);border-top-color:rgba(255,255,255,.62);backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%)}
+
+/* Carry the same atmosphere through every view and detail sheet. */
+.app-shell:not(.home-active) .avatar{background:rgba(159,23,49,.14);border:1.5px solid rgba(127,16,38,.34);color:var(--cherry2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.app-shell:not(.home-active)::before{
+  background:
+    radial-gradient(ellipse 100% 48% at 106% 10%,rgba(237,190,199,.72) 0%,rgba(247,221,222,.42) 46%,transparent 78%),
+    radial-gradient(ellipse 104% 54% at -12% 58%,rgba(255,231,216,.82) 0%,rgba(250,219,213,.46) 48%,transparent 80%),
+    radial-gradient(ellipse 106% 48% at 104% 92%,rgba(197,78,101,.42) 0%,rgba(230,151,164,.28) 48%,transparent 80%),
+    linear-gradient(158deg,#fffaf5 0%,#fdf3ef 48%,#f1d2d6 100%);
+}
+.app-shell:not(.home-active) .bottom-nav{background:rgba(255,249,242,.68);border-top-color:rgba(255,255,255,.54);backdrop-filter:blur(22px) saturate(122%);-webkit-backdrop-filter:blur(22px) saturate(122%)}
+.app-shell:not(.home-active) .view.active .list-card,
+.app-shell:not(.home-active) .view.active .settings-card,
+.app-shell:not(.home-active) .view.active .search,
+.app-shell:not(.home-active) .view.active .segmented{
+  background:rgba(255,255,255,.32);border-color:rgba(255,255,255,.54);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 9px 26px rgba(75,35,45,.045);
+  backdrop-filter:blur(14px) saturate(112%);-webkit-backdrop-filter:blur(14px) saturate(112%);
+}
+.sheet{
+  background:
+    radial-gradient(ellipse 105% 48% at 104% 4%,rgba(230,174,185,.68) 0%,rgba(247,217,220,.42) 48%,transparent 78%),
+    radial-gradient(ellipse 92% 48% at -8% 92%,rgba(245,214,202,.62) 0%,rgba(255,243,232,.30) 52%,transparent 82%),
+    linear-gradient(155deg,#fffaf5 0%,#fdf2ee 54%,#f0d3d7 100%);
+}
+.sheet .list-card,.sheet .notes-box,.sheet .date-detail,.sheet .field input,.sheet .field textarea,.sheet .field select{
+  background:rgba(255,255,255,.48);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}

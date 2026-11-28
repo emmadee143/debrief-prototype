@@ -1,0 +1,16 @@
+.topbar{height:58px!important;flex:0 0 58px!important}
+.debrief-logo{padding:3px 2px;color:rgba(157,24,52,.76);font:italic 400 21px/1 "Playfair Display",Georgia,serif;letter-spacing:-.018em}
+.launch-screen{position:fixed;z-index:110;inset:0;width:100%;max-width:430px;min-height:100svh;margin:auto;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#fff8f1 4%,#fbe9e7 50%,#fff6ef 96%);color:#8f1730;cursor:pointer;isolation:isolate}
+.launch-screen::before,.launch-screen::after{content:"";position:absolute;z-index:-1;width:110%;height:72%;border-radius:50%;filter:blur(42px);will-change:transform}
+.launch-screen::before{top:-22%;left:-42%;background:radial-gradient(ellipse at center,rgba(235,102,132,.74) 0%,rgba(246,158,172,.48) 38%,rgba(255,211,200,.08) 72%);animation:auraDriftOne 4.8s ease-in-out infinite alternate}
+.launch-screen::after{right:-48%;bottom:-20%;background:radial-gradient(ellipse at center,rgba(190,29,70,.44) 0%,rgba(242,125,153,.42) 36%,rgba(255,192,177,.10) 74%);animation:auraDriftTwo 5.4s ease-in-out infinite alternate}
+.launch-mark{display:flex;align-items:baseline;justify-content:center;min-width:82px;transform:translateY(30px) scale(.94);opacity:0;filter:blur(7px);font:italic 400 56px/1 "Playfair Display",Georgia,serif;letter-spacing:-.09em;color:#991a35;text-shadow:0 8px 24px rgba(139,19,46,.12);animation:markRise 1.85s .34s cubic-bezier(.22,.78,.32,1) forwards}
+.launch-mark i{font:inherit;margin-left:.035em;color:#ae2040}
+.launch-screen.is-leaving{animation:launchOut .52s cubic-bezier(.4,0,.2,1) both;pointer-events:none}
+.launch-screen[hidden]{display:none}
+@keyframes auraDriftOne{from{transform:translate3d(-4%,-3%,0) scale(.92) rotate(-7deg)}to{transform:translate3d(26%,19%,0) scale(1.18) rotate(10deg)}}
+@keyframes auraDriftTwo{from{transform:translate3d(8%,8%,0) scale(.95) rotate(8deg)}to{transform:translate3d(-24%,-18%,0) scale(1.14) rotate(-9deg)}}
+@keyframes markRise{0%{opacity:0;transform:translateY(30px) scale(.94);filter:blur(7px)}38%{opacity:.42}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes launchOut{to{opacity:0;transform:scale(1.018);filter:blur(4px)}}
+@media(min-width:600px){.launch-screen{top:24px;bottom:24px;min-height:0;height:min(900px,calc(100vh - 48px));border-radius:32px;box-shadow:0 0 50px rgba(75,41,35,.14)}}
+@media(prefers-reduced-motion:reduce){.launch-screen::before,.launch-screen::after{animation:none}.launch-mark{animation-duration:.01ms!important;animation-delay:0ms!important}.launch-screen.is-leaving{animation-duration:.2s!important}}
