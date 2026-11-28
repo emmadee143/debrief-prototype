@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff9f2">
+  <meta name="application-name" content="debrief.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="debrief.">
+  <title>debrief.</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="aura.css?v=4">
+  <link rel="stylesheet" href="typography.css?v=10">
+  <link rel="stylesheet" href="edge-layout.css?v=8">
+  <link rel="stylesheet" href="scroll.css?v=3">
+  <link rel="stylesheet" href="editorial.css?v=1">
+  <link rel="stylesheet" href="person-flow.css?v=5">
+  <link rel="stylesheet" href="profile-details.css?v=1">
+  <link rel="stylesheet" href="calendar-view.css?v=1">
+  <link rel="stylesheet" href="availability.css?v=6">
+  <link rel="stylesheet" href="recap-flow.css?v=10">
+  <link rel="stylesheet" href="schedule-flow.css?v=2">
+  <link rel="stylesheet" href="voice-input.css?v=4">
+  <link rel="stylesheet" href="launch.css?v=4">
+  <link rel="stylesheet" href="flow-fit.css?v=1">
+  <link rel="stylesheet" href="iphone-shell.css?v=2">
+</head>
+<body>
+  <section class="launch-screen" id="launchScreen" aria-label="debrief. opening animation">
+    <div class="launch-mark" aria-label="d."><span>d</span><i>.</i></div>
+  </section>
+  <main class="app-shell home-active edge-layout" id="app">
+    <div class="ios-statusbar" aria-hidden="true">
+      <span class="ios-time">9:41</span>
+      <span class="dynamic-island"></span>
+      <span class="ios-system-icons">
+        <svg class="cellular" viewBox="0 0 18 12"><rect x="1" y="8" width="3" height="3" rx="1"/><rect x="5.5" y="6" width="3" height="5" rx="1"/><rect x="10" y="3" width="3" height="8" rx="1"/><rect x="14.5" y="0" width="3" height="11" rx="1"/></svg>
+        <svg class="wifi" viewBox="0 0 18 13"><path d="M1 4.4C5.5.8 12.5.8 17 4.4L15.4 6C11.8 3.2 6.2 3.2 2.6 6L1 4.4Zm3 3C6.8 5.2 11.2 5.2 14 7.4L12.4 9c-1.9-1.4-4.9-1.4-6.8 0L4 7.4Zm3.1 3.1c1.1-.9 2.7-.9 3.8 0L9 12.3l-1.9-1.8Z"/></svg>
+        <span class="battery"><i></i></span>
+      </span>
+    </div>
+    <header class="topbar">
+      <button class="logo debrief-logo" data-view="home" aria-label="debrief home">debrief.</button>
+      <div class="top-actions">
+        <button class="privacy-switch" id="privacyToggle" role="switch" aria-checked="false" aria-label="Discreet mode" title="Discreet mode"><span aria-hidden="true">♥</span></button>
+        <button class="avatar" data-view="profile" aria-label="Profile">ED</button>
+      </div>
+    </header>
+
+    <section class="view active" id="homeView">
+      <p class="eyebrow">MONDAY, NOV 16</p>
+      <h1>Hey, you <span class="filled-heart" aria-label="love">♥</span></h1>
+      <section class="content-section">
+        <div class="section-title"><h2>Upcoming dates</h2><button data-view="calendar">See all</button></div>
+        <div id="upcomingCards"></div>
+      </section>
+      <section class="content-section">
+        <div class="section-title"><h2>Past dates</h2><button data-view="calendar" data-calendar-tab="past">See all</button></div>
+        <div class="list-card" id="pastDates"></div>
+      </section>
+      <section class="content-section">
+        <div class="section-title"><h2>Recent people</h2><button data-view="people">See all</button></div>
+        <div class="list-card" id="recentPeople"></div>
+      </section>
+    </section>
+
+    <section class="view" id="peopleView">
+      <p class="eyebrow">YOUR DEBRIEF</p>
+      <h1>People</h1>
+      <label class="search"><span>⌕</span><input id="peopleSearch" type="search" placeholder="Name, phone, app, or notes"></label>
+      <div class="chips" id="statusFilters"></div>
+      <div class="list-card people-list" id="peopleList"></div>
+    </section>
+
+    <section class="view" id="calendarView">
+      <p class="eyebrow">YOUR AGENDA</p>
+      <h1>Calendar</h1>
+      <div class="segmented"><button class="active" data-cal="upcoming">Upcoming</button><button data-cal="past">Past</button></div>
+      <div id="calendarList"></div>
+    </section>
+
+    <section class="view" id="profileView">
+      <p class="eyebrow">SETTINGS</p>
+      <h1>Your debrief.</h1>
+      <div class="settings-card">
+        <div class="setting"><div><strong>Discreet Mode</strong><small>Hide names in reminders and dates</small></div><label class="switch"><input id="settingsDiscreet" type="checkbox"><span></span></label></div>
+        <div class="setting"><div><strong>Face ID lock</strong><small>Protect names, photos, and notes</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+        <div class="setting"><div><strong>Calendar sync</strong><small>Google Calendar · Connected</small></div><span class="check">✓</span></div>
+        <button class="setting setting-button" id="openReminder"><div><strong>Pre-date reminder</strong><small id="reminderSummary">2 hours before</small></div><span class="setting-chevron">›</span></button>
+        <button class="setting setting-button" id="openRecapReminder"><div><strong>Post-date recap</strong><small id="recapReminderSummary">Next morning · 9:00 AM</small></div><span class="setting-chevron">›</span></button>
+        <button class="setting setting-button" id="openAvailability"><div><strong>Typical availability</strong><small id="availabilitySummary">Weeknights · Weekends</small></div><span class="setting-chevron">›</span></button>
+        <button class="setting setting-button" id="installApp" hidden><div><strong>Install debrief.</strong><small>Add it to your Home Screen</small></div><span class="setting-chevron">＋</span></button>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <button class="active" data-view="home"><span class="nav-glyph nav-home" aria-hidden="true"></span>Home</button>
+      <button data-view="people"><span class="nav-glyph nav-person" aria-hidden="true"></span>People</button>
+      <button class="add-button" id="openAdd" aria-label="Add"><span>＋</span></button>
+      <button data-view="calendar"><span class="nav-glyph nav-calendar" aria-hidden="true"></span>Calendar</button>
+      <button data-view="profile"><span class="nav-glyph nav-cherries" aria-hidden="true"></span>Profile</button>
+    </nav>
+  </main>
+
+  <div class="add-launcher" id="addLauncher" hidden>
+    <button id="launchAddPerson"><span class="mini-heart launcher-heart" aria-hidden="true"></span> Add person</button>
+    <button class="launcher-secondary" id="launchAddDate">Add date</button>
+  </div>
+
+  <section class="add-person-screen" id="addPersonScreen" hidden aria-live="polite">
+    <button class="add-screen-back" id="backAddPerson" aria-label="Go back" hidden>←</button>
+    <button class="add-screen-close" id="closeAddPerson" aria-label="Close add person flow">×</button>
+    <div class="add-person-stage" id="addPersonStage"></div>
+  </section>
+
+  <section class="add-person-screen recap-screen" id="recapScreen" hidden aria-live="polite">
+    <button class="add-screen-back" id="backRecap" aria-label="Go back" hidden>←</button>
+    <button class="add-screen-close" id="closeRecap" aria-label="Close recap flow">×</button>
+    <div class="add-person-stage" id="recapStage"></div>
+  </section>
+
+  <div class="overlay" id="sheetOverlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="grabber"></div>
+      <div id="sheetContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js?v=30"></script>
+</body>
+</html>
