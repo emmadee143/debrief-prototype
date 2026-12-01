@@ -1,0 +1,38 @@
+/* First-run onboarding + empty states. Reuses the add-person flow shell so it matches the rest of the app. */
+.onboard-screen{z-index:60;animation:none}
+.onboard-panel .onboard-kicker{margin:0 0 10px;color:#9c5360;font:600 10px/1 "DM Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.onboard-wordmark{margin:0 0 18px;color:#8f1730;font:italic 400 76px/.95 "Playfair Display",Georgia,serif;letter-spacing:-.06em}
+.onboard-wordmark i{margin-left:.03em;color:#ae2040;font:inherit}
+.onboard-lede{max-width:320px;margin:0 0 30px;color:#66182b;font:italic 400 24px/1.22 "Playfair Display",Georgia,serif;letter-spacing:-.01em}
+.onboard-sub{margin:-4px 0 20px;color:#7a5b62}
+.onboard-skip{display:block;width:100%;margin-top:14px;padding:8px;border:0;background:none;color:#8a6670;font:500 13px/1 "DM Sans",sans-serif;text-align:center}
+.onboard-skip:active{opacity:.55}
+.onboard-points{display:grid;gap:10px;margin-bottom:22px}
+.onboard-point,.onboard-choice{display:flex;align-items:center;gap:14px;text-align:left}
+.onboard-point{padding:14px;border:1px solid rgba(113,39,53,.12);border-radius:20px;background:rgba(255,255,255,.42);backdrop-filter:blur(14px)}
+.onboard-point .choice-icon,.onboard-choice .choice-icon{flex:0 0 auto}
+.onboard-point-copy{display:grid;gap:3px;min-width:0;flex:1}
+.onboard-point-copy strong{color:#4b1722;font:600 15px/1.15 "DM Sans",sans-serif}
+.onboard-point-copy small{color:#7a5b62;font:400 13px/1.35 "DM Sans",sans-serif}
+.onboard-choice{min-height:84px!important}
+.onboard-choice .arrow{margin-left:auto;color:#b0183b}
+.onboard-demo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:16px 18px;border:1px solid rgba(113,39,53,.12);border-radius:20px;background:rgba(255,255,255,.42);backdrop-filter:blur(14px)}
+.onboard-demo>div{display:grid;gap:5px;flex:1}
+.onboard-demo>div:last-child{text-align:right}
+.onboard-demo small{color:#9c5360;font:600 10px/1 "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.onboard-demo strong{color:#4b1722;font:600 20px/1.1 "DM Sans",sans-serif}
+.onboard-demo .onboard-demo-emoji{font:400 30px/1 "Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.onboard-demo>span{color:#b0183b;font-size:22px}
+.onboard-setting{margin-bottom:22px;padding:14px 16px;border:1px solid rgba(113,39,53,.12);border-radius:20px;background:rgba(255,255,255,.42);backdrop-filter:blur(14px)}
+.onboard-footnote{margin:18px 2px 0;color:#8a6670;font:400 12.5px/1.4 "DM Sans",sans-serif;text-align:center}
+
+.empty-state{display:grid;gap:6px;justify-items:start;padding:20px 18px;border:1px dashed rgba(113,39,53,.22);border-radius:20px;background:rgba(255,255,255,.34);text-align:left}
+.list-card .empty-state{border:0;border-radius:0;background:none}
+.empty-state strong{color:#551321;font:italic 400 21px/1.15 "Playfair Display",Georgia,serif;letter-spacing:-.01em}
+.empty-state span{color:#7a5b62;font:400 13px/1.4 "DM Sans",sans-serif}
+.empty-action{margin-top:8px;padding:10px 16px;border:0;border-radius:99px;color:#fff;background:#a61936;font:600 13px/1 "DM Sans",sans-serif;box-shadow:0 8px 20px rgba(166,25,54,.18)}
+.empty-action:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.onboard-panel{animation-duration:.01ms!important}}
+/* Home uses a staggered edge-to-edge layout; keep empty states on the same rhythm as the real cards. */
+.edge-layout #homeView .content-section:first-of-type .empty-state{border-left:0;border-radius:0 22px 22px 0;padding-left:36px}
+.edge-layout #homeView .content-section:nth-of-type(2) .empty-state{padding-left:22px}
